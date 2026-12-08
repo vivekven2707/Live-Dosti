@@ -4,5 +4,70 @@
 <section class="panel" id="authPanel"><div class="tabs"><button id="signupTab" class="active">Create Account</button><button id="loginTab">Login</button></div>
 <form id="signupForm"><h2>Create your account</h2><label>Full name<input id="fullName" required maxlength="60" autocomplete="name" placeholder="तुमचे पूर्ण नाव"></label><label>Email address<input id="signupEmail" type="email" required autocomplete="email" placeholder="name@example.com"></label><label>Mobile number (optional)<input id="mobile" type="tel" maxlength="16" placeholder="+91 98765 43210"></label><label>Password<input id="signupPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="किमान 8 अक्षरे"></label><label class="check"><input id="ageConfirm" type="checkbox" required> मी पुष्टी करतो/करते की माझे वय 18 वर्षे किंवा जास्त आहे.</label><label class="check"><input id="termsConfirm" type="checkbox" required> मी नियम, गोपनीयता आणि इतरांच्या संमतीचा आदर करेन.</label><button class="submit" type="submit">Create Account →</button></form>
 <form id="loginForm" class="hidden"><h2>Welcome back</h2><label>Email address<input id="loginEmail" type="email" required autocomplete="email"></label><label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label><button class="submit" type="submit">Login →</button><button id="forgotButton" class="link" type="button">Forgot password?</button></form><div id="message" role="status"></div></section>
-<section id="profilePanel" class="panel hidden"><h2 id="profileGreeting">Welcome!</h2><p id="profileEmail"></p><p>Name: <b id="profileName"></b></p><p>Mobile: <b id="profileMobile"></b></p><p id="profileStatus"></p><button class="submit" id="logoutButton">Logout</button></section></main><footer>© <span id="year"></span> Live Dosti · Friendship with respect.</footer>
+<section id="profilePanel" class="panel hidden">
+  <h2 id="profileGreeting">Welcome!</h2>
+  <p id="profileEmail"></p>
+
+  <h2>Create Your Profile</h2>
+
+  <form id="profileForm">
+
+    <label>Full Name
+      <input id="profileFullName"
+        type="text" maxlength="60" required>
+    </label>
+
+    <label>Date of Birth
+      <input id="profileDob"
+        type="date" required>
+    </label>
+
+    <label>Gender
+      <select id="profileGender" required>
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+    </label>
+
+    <label>City
+      <input id="profileCity"
+        type="text" maxlength="80" required>
+    </label>
+
+    <label>About Me
+      <textarea id="profileBio"
+        maxlength="500"
+        placeholder="Write about yourself..."
+        rows="4"></textarea>
+    </label>
+
+    <label>Profile Photo
+      <input id="profilePhoto"
+        type="file"
+        accept="image/jpeg,image/png,image/webp">
+    </label>
+
+    <img id="avatarPreview"
+      alt="Profile Preview"
+      width="120"
+      height="120"
+      style="display:none;object-fit:cover;border-radius:50%;">
+
+    <button class="submit" type="submit">
+      Save Profile →
+    </button>
+
+  </form>
+
+  <p id="profileName"></p>
+  <p id="profileMobile"></p>
+  <p id="profileStatus"></p>
+
+  <button class="submit" id="logoutButton">
+    Logout
+  </button>
+</section>
+  " class="panel hidden"><h2 id="profileGreeting">Welcome!</h2><p id="profileEmail"></p><p>Name: <b id="profileName"></b></p><p>Mobile: <b id="profileMobile"></b></p><p id="profileStatus"></p><button class="submit" id="logoutButton">Logout</button></section></main><footer>© <span id="year"></span> Live Dosti · Friendship with respect.</footer>
 <script src="config.js"></script><script type="module" src="script.js"></script></body></html>
