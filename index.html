@@ -1,73 +1,211 @@
-<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#8b3d86"><title>Live Dosti | Account</title><link rel="stylesheet" href="style.css"></head><body>
-<header><a class="brand" href="./">♥ LIVE DOSTI</a><a href="./">← Homepage</a></header>
-<main><section class="intro"><small>YOUR ONLINE FRIENDSHIP WORLD</small><h1>Welcome to <em>Live Dosti</em></h1><p>मैत्रीची सुरुवात सुरक्षित आणि आदरपूर्ण पद्धतीने करा.</p></section>
-<section class="panel" id="authPanel"><div class="tabs"><button id="signupTab" class="active">Create Account</button><button id="loginTab">Login</button></div>
-<form id="signupForm"><h2>Create your account</h2><label>Full name<input id="fullName" required maxlength="60" autocomplete="name" placeholder="तुमचे पूर्ण नाव"></label><label>Email address<input id="signupEmail" type="email" required autocomplete="email" placeholder="name@example.com"></label><label>Mobile number (optional)<input id="mobile" type="tel" maxlength="16" placeholder="+91 98765 43210"></label><label>Password<input id="signupPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="किमान 8 अक्षरे"></label><label class="check"><input id="ageConfirm" type="checkbox" required> मी पुष्टी करतो/करते की माझे वय 18 वर्षे किंवा जास्त आहे.</label><label class="check"><input id="termsConfirm" type="checkbox" required> मी नियम, गोपनीयता आणि इतरांच्या संमतीचा आदर करेन.</label><button class="submit" type="submit">Create Account →</button></form>
-<form id="loginForm" class="hidden"><h2>Welcome back</h2><label>Email address<input id="loginEmail" type="email" required autocomplete="email"></label><label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label><button class="submit" type="submit">Login →</button><button id="forgotButton" class="link" type="button">Forgot password?</button></form><div id="message" role="status"></div></section>
-<section id="profilePanel" class="panel hidden">
-  <h2 id="profileGreeting">Welcome!</h2>
-  <p id="profileEmail"></p>
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8b3d86">
 
-  <h2>Create Your Profile</h2>
+  <title>Live Dosti | Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 
-  <form id="profileForm">
+<body>
+  <header>
+    <a class="brand" href="./">♥ LIVE DOSTI</a>
+    <a href="./">← Homepage</a>
+  </header>
 
-    <label>Full Name
-      <input id="profileFullName"
-        type="text" maxlength="60" required>
-    </label>
+  <main>
+    <section class="intro">
+      <small>YOUR ONLINE FRIENDSHIP WORLD</small>
+      <h1>Welcome to <em>Live Dosti</em></h1>
+      <p>मैत्रीची सुरुवात सुरक्षित आणि आदरपूर्ण पद्धतीने करा.</p>
+    </section>
 
-    <label>Date of Birth
-      <input id="profileDob"
-        type="date" required>
-    </label>
+    <!-- Sign up आणि Login -->
+    <section class="panel" id="authPanel">
+      <div class="tabs">
+        <button id="signupTab" class="active" type="button">
+          Create Account
+        </button>
 
-    <label>Gender
-      <select id="profileGender" required>
-        <option value="">Select Gender</option>
-        <option value="Male">Male</option>
-        <option value="Female">Female</option>
-        <option value="Other">Other</option>
-      </select>
-    </label>
+        <button id="loginTab" type="button">
+          Login
+        </button>
+      </div>
 
-    <label>City
-      <input id="profileCity"
-        type="text" maxlength="80" required>
-    </label>
+      <form id="signupForm">
+        <h2>Create your account</h2>
 
-    <label>About Me
-      <textarea id="profileBio"
-        maxlength="500"
-        placeholder="Write about yourself..."
-        rows="4"></textarea>
-    </label>
+        <label for="fullName">Full name</label>
+        <input
+          id="fullName"
+          type="text"
+          required
+          maxlength="60"
+          autocomplete="name"
+          placeholder="तुमचे पूर्ण नाव"
+        >
 
-    <label>Profile Photo
-      <input id="profilePhoto"
-        type="file"
-        accept="image/jpeg,image/png,image/webp">
-    </label>
+        <label for="signupEmail">Email address</label>
+        <input
+          id="signupEmail"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="name@example.com"
+        >
 
-    <img id="avatarPreview"
-      alt="Profile Preview"
-      width="120"
-      height="120"
-      style="display:none;object-fit:cover;border-radius:50%;">
+        <label for="mobile">Mobile number (optional)</label>
+        <input
+          id="mobile"
+          type="tel"
+          maxlength="16"
+          autocomplete="tel"
+          placeholder="+91 98765 43210"
+        >
 
-    <button class="submit" type="submit">
-      Save Profile →
-    </button>
+        <label for="signupPassword">Password</label>
+        <input
+          id="signupPassword"
+          type="password"
+          minlength="8"
+          required
+          autocomplete="new-password"
+          placeholder="किमान 8 अक्षरे"
+        >
 
-  </form>
+        <label class="check">
+          <input id="ageConfirm" type="checkbox" required>
+          मी पुष्टी करतो/करते की माझे वय 18 वर्षे किंवा जास्त आहे.
+        </label>
 
-  <p id="profileName"></p>
-  <p id="profileMobile"></p>
-  <p id="profileStatus"></p>
+        <label class="check">
+          <input id="termsConfirm" type="checkbox" required>
+          मी नियम, गोपनीयता आणि इतरांच्या संमतीचा आदर करेन.
+        </label>
 
-  <button class="submit" id="logoutButton">
-    Logout
-  </button>
-</section>
-  " class="panel hidden"><h2 id="profileGreeting">Welcome!</h2><p id="profileEmail"></p><p>Name: <b id="profileName"></b></p><p>Mobile: <b id="profileMobile"></b></p><p id="profileStatus"></p><button class="submit" id="logoutButton">Logout</button></section></main><footer>© <span id="year"></span> Live Dosti · Friendship with respect.</footer>
-<script src="config.js"></script><script type="module" src="script.js"></script></body></html>
+        <button class="submit" type="submit">
+          Create Account →
+        </button>
+      </form>
+
+      <form id="loginForm" class="hidden">
+        <h2>Welcome back</h2>
+
+        <label for="loginEmail">Email address</label>
+        <input
+          id="loginEmail"
+          type="email"
+          required
+          autocomplete="email"
+        >
+
+        <label for="loginPassword">Password</label>
+        <input
+          id="loginPassword"
+          type="password"
+          required
+          autocomplete="current-password"
+        >
+
+        <button class="submit" type="submit">
+          Login →
+        </button>
+
+        <button id="forgotButton" class="link" type="button">
+          Forgot password?
+        </button>
+      </form>
+
+      <div id="message" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Login झाल्यावर दाखवायचा profile विभाग -->
+    <section id="profilePanel" class="panel hidden">
+      <h2 id="profileGreeting">Welcome!</h2>
+      <p id="profileEmail"></p>
+
+      <h2>Create Your Profile</h2>
+
+      <form id="profileForm">
+        <label for="profileFullName">Full Name</label>
+        <input
+          id="profileFullName"
+          type="text"
+          maxlength="60"
+          autocomplete="name"
+          required
+        >
+
+        <label for="profileDob">Date of Birth</label>
+        <input
+          id="profileDob"
+          type="date"
+          required
+        >
+
+        <label for="profileGender">Gender</label>
+        <select id="profileGender" required>
+          <option value="">Select Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="profileCity">City</label>
+        <input
+          id="profileCity"
+          type="text"
+          maxlength="80"
+          required
+        >
+
+        <label for="profileBio">About Me</label>
+        <textarea
+          id="profileBio"
+          maxlength="500"
+          placeholder="Write about yourself..."
+          rows="4"
+        ></textarea>
+
+        <label for="profilePhoto">Profile Photo</label>
+        <input
+          id="profilePhoto"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+        >
+
+        <img
+          id="avatarPreview"
+          alt="Profile preview"
+          width="120"
+          height="120"
+          style="display: none; object-fit: cover; border-radius: 50%;"
+        >
+
+        <button class="submit" type="submit">
+          Save Profile →
+        </button>
+      </form>
+
+      <div id="savedProfile">
+        <p id="profileName"></p>
+        <p id="profileMobile"></p>
+        <p id="profileStatus"></p>
+      </div>
+
+      <button class="submit" id="logoutButton" type="button">
+        Logout
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Live Dosti · Friendship with respect.
+  </footer>
+
+  <script src="config.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
