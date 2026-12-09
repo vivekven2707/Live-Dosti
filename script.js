@@ -1,0 +1,17 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const url=window.LIVE_DOSTI_SUPABASE_URL,key=window.LIVE_DOSTI_SUPABASE_ANON_KEY;
+const msg=document.getElementById("message"),signup=document.getElementById("signupForm"),login=document.getElementById("loginForm"),auth=document.getElementById("authPanel"),profile=document.getElementById("profilePanel");
+document.getElementById("year").textContent=new Date().getFullYear();
+function say(t,c="success"){msg.textContent=t;msg.className=c}
+function tab(s){signup.classList.toggle("hidden",!s);login.classList.toggle("hidden",s);document.getElementById("signupTab").classList.toggle("active",s);document.getElementById("loginTab").classList.toggle("active",!s);msg.textContent="";msg.className=""}
+document.getElementById("signupTab").onclick=()=>tab(true);document.getElementById("loginTab").onclick=()=>tab(false);
+if(!url||!key||url.includes("PASTE_")||key.includes("PASTE_")){say("Supabase जोडणे बाकी आहे. README-MR.txt मधील सूचना वाचा आणि config.js मध्ये Project URL व Publishable/Anon Key भरा.","error")}
+else{
+ const sb=createClient(url,key);
+ async function showUser(u){const m=u.user_metadata||{};document.getElementById("profileGreeting").textContent="Welcome, "+(m.full_name||"Friend")+"!";document.getElementById("profileEmail").textContent=u.email||"";document.getElementById("profileName").textContent=m.full_name||"—";document.getElementById("profileMobile").textContent=m.mobile||"Not added";document.getElementById("profileStatus").textContent=u.email_confirmed_at?"Email verified":"Email verification pending";auth.classList.add("hidden");profile.classList.remove("hidden")}
+ signup.onsubmit=async e=>{e.preventDefault();const b=signup.querySelector("button[type=submit]");b.disabled=true;b.textContent="Creating account...";const {data,error}=await sb.auth.signUp({email:document.getElementById("signupEmail").value.trim(),password:document.getElementById("signupPassword").value,options:{data:{full_name:document.getElementById("fullName").value.trim(),mobile:document.getElementById("mobile").value.trim(),age_confirmed:true,terms_accepted:true}}});b.disabled=false;b.textContent="Create Account →";if(error)say(error.message,"error");else if(data.session)await showUser(data.user);else{say("Registration स्वीकारले. Email मधील verification link उघडा, नंतर Login करा.");tab(false)}};
+ login.onsubmit=async e=>{e.preventDefault();const b=login.querySelector("button[type=submit]");b.disabled=true;b.textContent="Logging in...";const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById("loginEmail").value.trim(),password:document.getElementById("loginPassword").value});b.disabled=false;b.textContent="Login →";if(error)say(error.message,"error");else await showUser(data.user)};
+ document.getElementById("forgotButton").onclick=async()=>{const email=document.getElementById("loginEmail").value.trim();if(!email)return say("आधी Login Email भरा.","error");const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)say(error.message,"error");else say("Password reset link पाठवला असल्यास Email Inbox तपासा.")};
+ document.getElementById("logoutButton").onclick=async()=>{const {error}=await sb.auth.signOut();if(error)say(error.message,"error");else{profile.classList.add("hidden");auth.classList.remove("hidden");tab(false);say("Logout यशस्वी.")}};
+ sb.auth.getSession().then(({data,error})=>{if(error)say(error.message,"error");else if(data.session)showUser(data.session.user)});
+}
